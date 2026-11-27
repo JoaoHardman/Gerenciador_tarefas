@@ -1,10 +1,12 @@
 from celery_app import celery_app
 import time
 
+
 @celery_app.task(bind=True)
 def soma(self, a, b):
     time.sleep(3)  # Simula um atraso
     return a + b
+
 
 @celery_app.task(bind=True)
 def fatorial(self, n):
