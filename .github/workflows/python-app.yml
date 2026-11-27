@@ -41,4 +41,8 @@ jobs:
         run: poetry run flake8 .
 
       - name: Run tests
+        env:
+          DATABASE_URL: "sqlite:///./test_tarefas.db"
+          username_correto: "admin"
+          password_correto: "admin"
         run: poetry run pytest -v
